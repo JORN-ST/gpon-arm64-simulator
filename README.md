@@ -37,3 +37,7 @@ The initial ARM64 model passed 21/21 checks on each CPU model. The logical ONU m
 - [Test results](docs/VALIDATION.md)
 - [Roadmap](ROADMAP.md)
 - [Changelog](CHANGELOG.md)
+
+## License
+
+Original project source and documentation are available under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use requires separate authorization from the licensor. This is source-available software, not an OSI-approved open-source license. External SDKs, compilers and dependencies are not redistributed here and remain governed by their own licenses. See [NOTICE](NOTICE).

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Adopt PolyForm Noncommercial License 1.0.0 for original project code and documentation.
+
 ## 0.1.0 — 2026-12-27
 
 - Initial offline ONU activation and provisioning model (C11).
