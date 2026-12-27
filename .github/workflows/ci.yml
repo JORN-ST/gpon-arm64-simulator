@@ -1,0 +1,49 @@
+name: Build and QEMU validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    name: Native (${{ matrix.cc }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run native tests
+        env:
+          CC: ${{ matrix.cc }}
+        run: bash scripts/test-native.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-${{ matrix.cc }}-logs
+          path: build/logs/
+          if-no-files-found: warn
+  arm64:
+    name: SDK ARM64 + QEMU A53/A55
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install runner prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-user zstd curl file binutils
+      - name: Fetch and verify official SDK
+        run: bash scripts/fetch-sdk.sh
+      - name: Cross-compile and run QEMU tests
+        run: bash scripts/test-arm64.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arm64-elf-and-logs
+          path: |
+            build/gpon-sim-arm64
+            build/logs/
+          if-no-files-found: warn
